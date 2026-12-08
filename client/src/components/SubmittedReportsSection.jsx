@@ -11,7 +11,6 @@ import {
   Tag,
   WarningCircle,
 } from '@phosphor-icons/react';
-import RevealSection from './RevealSection.jsx';
 
 /**
  * Public Campus Feed displaying submitted Lost and Found reports
@@ -50,11 +49,10 @@ export default function SubmittedReportsSection({
   }, [reports, filterType, searchQuery]);
 
   return (
-    <RevealSection>
-      <section
-        id="submitted-reports-section"
-        className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8"
-      >
+    <section
+      id="submitted-reports-section"
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8"
+    >
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[680px]">
             <p className="caption-3 uppercase tracking-widest text-[#22D3EE]">
@@ -270,7 +268,7 @@ export default function SubmittedReportsSection({
                         <div className="mt-2 flex items-center gap-2 rounded-lg border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-3 py-2 text-[#22D3EE]">
                           <Sparkle size={14} className="shrink-0" />
                           <span className="caption-4">
-                            Vision analyzed on backend
+                            Gemini Vision analyzed
                           </span>
                         </div>
                       )}
@@ -282,6 +280,5 @@ export default function SubmittedReportsSection({
           </div>
         )}
       </section>
-    </RevealSection>
   );
 }

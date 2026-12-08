@@ -665,13 +665,17 @@ export default function ReportForm({
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="caption-4 text-[#94A3B8]">
               {isFound
-                ? 'Saved to local temporary storage with private clues separated.'
-                : 'Saved to local temporary storage and matched automatically.'}
+                ? 'Private verification clues are stored separately and never shown publicly.'
+                : 'Your report is checked against found items immediately upon submission.'}
             </p>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rr-btn-primary button-md inline-flex items-center justify-center rounded-xl px-3 py-2 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className={`button-md inline-flex items-center justify-center rounded-xl px-4 py-2.5 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${
+                isFound
+                  ? 'bg-[#14B8A6] text-[#042F2E] hover:bg-[#2DD4BF] focus-visible:ring-[#14B8A6]'
+                  : 'rr-btn-primary focus-visible:ring-[#3B82F6]'
+              }`}
             >
               {isSubmitting
                 ? 'Submitting report...'

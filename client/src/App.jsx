@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
   Broadcast,
-  CheckCircle,
-  WarningCircle,
+  LockKey,
+  MagnifyingGlass,
+  Package,
+  Sparkle,
 } from '@phosphor-icons/react';
 import Navbar from './components/Navbar.jsx';
-import AgentPipelineSection from './components/AgentPipelineSection.jsx';
 import ReportForm from './components/ReportForm.jsx';
 import PotentialMatchesSection from './components/PotentialMatchesSection.jsx';
 import SubmittedReportsSection from './components/SubmittedReportsSection.jsx';
-import TaglineRevealSection from './components/TaglineRevealSection.jsx';
-import BenefitsAndFaqSection from './components/BenefitsAndFaqSection.jsx';
+import HowItWorksAndFaqSection from './components/HowItWorksAndFaqSection.jsx';
 import LegalModal from './components/LegalModal.jsx';
 import {
   calculateMatches,
@@ -110,6 +110,12 @@ export default function App() {
     }
   }, [activeForm]);
 
+  const reportSummary = useMemo(() => {
+    const lost = reports.filter((r) => r.type === 'lost').length;
+    const found = reports.filter((r) => r.type === 'found').length;
+    return { total: reports.length, lost, found };
+  }, [reports]);
+
   function handleOpenForm(mode) {
     setActiveForm(mode);
     setActiveSection('form');
@@ -123,6 +129,7 @@ export default function App() {
     }
     if (targetId === 'potential-matches-section') setActiveSection('matches');
     if (targetId === 'submitted-reports-section') setActiveSection('reports');
+    if (targetId === 'how-it-works') setActiveSection('how-it-works');
 
     document
       .getElementById(targetId)
@@ -162,7 +169,7 @@ export default function App() {
   }
 
   const geminiStatus = healthState.data?.integrations?.gemini || 'pending';
-  const firebaseStatus = healthState.data?.integrations?.firebase || 'pending';
+  const matchCount = matchesData?.matches?.length || 0;
 
   return (
     <div className="min-h-screen bg-[#060B16] text-[#F8FAFC]">
@@ -180,25 +187,21 @@ export default function App() {
         activeForm={activeForm}
         onOpenForm={handleOpenForm}
         onNavigate={handleNavigate}
-        matchCount={matchesData?.matches?.length || 0}
-        reportCount={reports.length}
+        matchCount={matchCount}
+        reportCount={reportSummary.total}
       />
 
       <main id="main-content" className="pt-20">
-        {/* Hero Section with deep navy base and soft blue atmospheric glow */}
+        {/* Focused Hero Section */}
         <section
           aria-labelledby="hero-heading"
-          className="rr-hero-glow mx-auto max-w-6xl rounded-3xl px-4 py-16 sm:px-8 lg:py-24"
+          className="rr-hero-glow mx-auto max-w-6xl rounded-3xl px-4 py-12 sm:px-8 lg:py-20"
         >
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="caption-4 inline-flex items-center gap-2 rounded-xl border border-[#1C2E4F] bg-[#0C1526] px-3 py-1 text-[#CBD5E1]">
                 <span className="h-2 w-2 rounded-full bg-[#22D3EE]" />
-                <span>Campus lost and found recovery</span>
-                <span className="font-mono text-[#64748B]">•</span>
-                <span className="font-mono text-[#22D3EE]">
-                  {reports.length} active report{reports.length === 1 ? '' : 's'}
-                </span>
+                <span>AI Campus Lost and Found Detective</span>
               </div>
 
               <h1
@@ -207,123 +210,118 @@ export default function App() {
               >
                 Reuniting campus items
                 <br />
-                with detective precision.
+                with smart matching.
               </h1>
 
-              <p className="body-3 mt-6 max-w-[680px] text-[#94A3B8]">
-                Submit structured lost or found reports in seconds, surface
-                compatible matches with clear scoring breakdowns, and keep
-                private ownership clues hidden until verification.
+              <p className="body-3 mt-4 max-w-[680px] text-[#94A3B8]">
+                Report misplaced or found belongings in seconds, inspect
+                side by side compatibility matches, and keep private ownership
+                clues protected until recovery.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => handleOpenForm('lost')}
-                  className="rr-btn-primary button-md inline-flex items-center gap-2 rounded-xl px-3 py-2 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] active:scale-[0.98]"
+                  className="rr-btn-primary button-md inline-flex items-center gap-2 rounded-xl px-4 py-3 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] active:scale-[0.98]"
                 >
+                  <MagnifyingGlass size={18} weight="bold" />
                   <span>Report lost item</span>
-                  <ArrowRight size={16} weight="bold" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleOpenForm('found')}
-                  className="button-sm rounded-xl border border-[#1C2E4F] bg-[#0C1526] px-3 py-2 text-[#CBD5E1] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#294270] hover:bg-[#12203A] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] active:scale-[0.98]"
+                  className="button-md inline-flex items-center gap-2 rounded-xl bg-[#14B8A6] px-4 py-3 text-[#042F2E] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#2DD4BF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] active:scale-[0.98]"
                 >
-                  Or report a found item
+                  <Package size={18} weight="bold" />
+                  <span>Report found item</span>
                 </button>
               </div>
+
+              {matchCount > 0 && (
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('potential-matches-section')}
+                    className="caption-1 inline-flex items-center gap-1 text-[#22D3EE] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                  >
+                    <span>
+                      View {matchCount} potential match
+                      {matchCount === 1 ? '' : 'es'}
+                    </span>
+                    <ArrowRight size={14} weight="bold" />
+                  </button>
+                </div>
+              )}
             </div>
 
-            {/* System Diagnostics Card */}
-            <aside aria-label="System diagnostics" className="lg:col-span-5">
+            {/* User-facing Campus Recovery Snapshot */}
+            <aside
+              aria-label="Campus recovery overview"
+              className="lg:col-span-5"
+            >
               <div className="rr-card-glow rounded-3xl border border-[#1C2E4F] bg-[#0C1526] p-4">
                 <div className="flex items-center justify-between rounded-2xl border border-[#1C2E4F] bg-[#12203A] p-4">
                   <div>
                     <p className="caption-3 uppercase tracking-wider text-[#22D3EE]">
-                      Live system diagnostics
+                      Campus feed summary
                     </p>
                     <h2 className="title-2 mt-1 text-[#F8FAFC]">
-                      Backend and integrations
+                      Active recovery board
                     </h2>
                   </div>
-                  {healthState.status === 'online' ? (
-                    <CheckCircle
-                      size={24}
-                      weight="fill"
-                      className="text-[#2DD4BF]"
-                    />
-                  ) : (
-                    <WarningCircle
-                      size={24}
-                      weight="fill"
-                      className="text-[#FBBF24]"
-                    />
-                  )}
+                  <span className="caption-4 rounded-lg border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2 py-1 font-mono text-[#22D3EE]">
+                    Live
+                  </span>
                 </div>
 
-                <dl className="mt-4 space-y-2">
-                  <div className="flex items-center justify-between rounded-lg border border-[#1C2E4F] bg-[#12203A] px-3 py-2">
-                    <dt className="caption-2 text-[#94A3B8]">Express API</dt>
-                    <dd
-                      className={`caption-3 font-mono ${
-                        healthState.status === 'online'
-                          ? 'text-[#2DD4BF]'
-                          : healthState.status === 'checking'
-                            ? 'text-[#FBBF24]'
-                            : 'text-rose-400'
-                      }`}
-                    >
-                      {healthState.status === 'online'
-                        ? 'Online'
-                        : healthState.status === 'checking'
-                          ? 'Checking'
-                          : 'Offline'}
-                    </dd>
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-[#1C2E4F] bg-[#12203A] p-4">
+                    <p className="caption-4 text-[#94A3B8]">Lost items</p>
+                    <p className="heading-4 mt-1 font-mono text-[#60A5FA]">
+                      {reportSummary.lost}
+                    </p>
                   </div>
+                  <div className="rounded-2xl border border-[#1C2E4F] bg-[#12203A] p-4">
+                    <p className="caption-4 text-[#94A3B8]">Found items</p>
+                    <p className="heading-4 mt-1 font-mono text-[#2DD4BF]">
+                      {reportSummary.found}
+                    </p>
+                  </div>
+                </div>
 
-                  <div className="flex items-center justify-between rounded-lg border border-[#1C2E4F] bg-[#12203A] px-3 py-2">
-                    <dt className="caption-2 text-[#94A3B8]">Matching engine</dt>
-                    <dd className="caption-4 rounded-lg border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2 py-1 font-mono text-[#22D3EE]">
-                      Rule based active
-                    </dd>
-                  </div>
+                <div className="mt-3 flex items-center justify-between rounded-2xl border border-[#1C2E4F] bg-[#12203A] px-4 py-3">
+                  <span className="caption-2 text-[#CBD5E1]">
+                    Potential matches surfaced
+                  </span>
+                  <span className="title-2 font-mono text-[#22D3EE]">
+                    {matchCount}
+                  </span>
+                </div>
 
-                  <div className="flex items-center justify-between rounded-lg border border-[#1C2E4F] bg-[#12203A] px-3 py-2">
-                    <dt className="caption-2 text-[#94A3B8]">
-                      Firebase Firestore and Storage
-                    </dt>
-                    <dd
-                      className={`caption-4 rounded-lg border px-2 py-1 font-mono ${
-                        firebaseStatus === 'configured'
-                          ? 'border-[#14B8A6]/35 bg-[#14B8A6]/10 text-[#2DD4BF]'
-                          : 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24]'
-                      }`}
-                    >
-                      {firebaseStatus}
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-lg border border-[#1C2E4F] bg-[#12203A] px-3 py-2">
-                    <dt className="caption-2 text-[#94A3B8]">
-                      Google Gemini API
-                    </dt>
-                    <dd
-                      className={`caption-4 rounded-lg border px-2 py-1 font-mono ${
-                        geminiStatus === 'configured'
-                          ? 'border-[#14B8A6]/35 bg-[#14B8A6]/10 text-[#2DD4BF]'
-                          : 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24]'
-                      }`}
-                    >
-                      {geminiStatus}
-                    </dd>
-                  </div>
-                </dl>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#1C2E4F] bg-[#12203A] px-4 py-3">
+                  <span className="caption-4 inline-flex items-center gap-2 text-[#CBD5E1]">
+                    <LockKey size={14} className="text-[#FBBF24]" />
+                    Private clues protected
+                  </span>
+                  <span
+                    className={`caption-4 inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-mono ${
+                      geminiStatus === 'configured'
+                        ? 'border-[#22D3EE]/35 bg-[#22D3EE]/10 text-[#22D3EE]'
+                        : 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24]'
+                    }`}
+                  >
+                    <Sparkle size={12} />
+                    {geminiStatus === 'configured'
+                      ? 'Gemini Vision active'
+                      : 'Gemini Vision standby'}
+                  </span>
+                </div>
 
                 {healthState.error && (
-                  <p className="caption-4 mt-3 rounded-lg border border-rose-500/40 bg-[#12203A] p-3 text-rose-300">
-                    {healthState.error} Start the Express server on port 5001.
+                  <p className="caption-4 mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-rose-300">
+                    {healthState.error}
                   </p>
                 )}
               </div>
@@ -341,7 +339,7 @@ export default function App() {
           />
         )}
 
-        {/* Rule Based Potential Matches */}
+        {/* Potential Matches */}
         <PotentialMatchesSection
           matchesData={matchesData}
           isCalculating={isCalculatingMatches}
@@ -358,23 +356,39 @@ export default function App() {
           onOpenForm={handleOpenForm}
         />
 
-        {/* Mandatory Word-by-Word Tagline Reveal */}
-        <TaglineRevealSection />
-
-        {/* 4 Specialized Agents */}
-        <AgentPipelineSection />
-
-        {/* Benefits & FAQ */}
-        <BenefitsAndFaqSection />
+        {/* How It Works & Quick Answers */}
+        <HowItWorksAndFaqSection />
       </main>
 
       <footer className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1C2E4F] bg-[#0C1526] p-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1C2E4F] bg-[#0C1526] p-6 lg:flex-row lg:items-center">
           <div>
             <p className="title-4 text-[#F8FAFC]">ReturnRadar</p>
             <p className="caption-4 mt-1 text-[#94A3B8]">
               AI campus lost and found detective
             </p>
+          </div>
+
+          {/* Compact System & Integration Status */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`caption-4 inline-flex items-center gap-2 rounded-lg border px-2 py-1 font-mono ${
+                healthState.status === 'online'
+                  ? 'border-[#14B8A6]/35 bg-[#14B8A6]/10 text-[#2DD4BF]'
+                  : 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24]'
+              }`}
+            >
+              API: {healthState.status === 'online' ? 'online' : healthState.status}
+            </span>
+            <span
+              className={`caption-4 inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-mono ${
+                geminiStatus === 'configured'
+                  ? 'border-[#22D3EE]/35 bg-[#22D3EE]/10 text-[#22D3EE]'
+                  : 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24]'
+              }`}
+            >
+              Gemini: {geminiStatus}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">

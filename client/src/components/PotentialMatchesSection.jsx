@@ -11,7 +11,6 @@ import {
   Tag,
   WarningCircle,
 } from '@phosphor-icons/react';
-import RevealSection from './RevealSection.jsx';
 
 function getScoreStyles(score) {
   if (score >= 75) {
@@ -134,25 +133,25 @@ export default function PotentialMatchesSection({
   const totalPairs = matchesData?.totalPairsEvaluated ?? 0;
 
   return (
-    <RevealSection>
-      <section
-        id="potential-matches-section"
-        className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8"
-      >
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-[680px]">
-            <div className="caption-4 inline-flex items-center gap-2 rounded-xl border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-3 py-1 text-[#22D3EE]">
-              <Sliders size={14} />
-              <span>Initial rule based matching system</span>
-            </div>
-            <h2 className="heading-4 sm:heading-3 mt-3 text-[#F8FAFC]">
-              Potential matches
-            </h2>
-            <p className="body-6 mt-2 text-[#94A3B8]">
-              Compares lost reports against found reports using category, item
-              name, description keywords, campus location, and reporting time.
-            </p>
+    <section
+      id="potential-matches-section"
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8"
+    >
+      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-[680px]">
+          <div className="caption-4 inline-flex items-center gap-2 rounded-xl border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-3 py-1 text-[#22D3EE]">
+            <Sliders size={14} />
+            <span>Smart compatibility matching</span>
           </div>
+          <h2 className="heading-4 sm:heading-3 mt-3 text-[#F8FAFC]">
+            Potential matches
+          </h2>
+          <p className="body-6 mt-2 text-[#94A3B8]">
+            Compares lost and found reports across category, item name,
+            description keywords, campus location, reporting time, and visual
+            signals.
+          </p>
+        </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="caption-4 rounded-xl border border-[#1C2E4F] bg-[#0C1526] px-3 py-2 font-mono text-[#CBD5E1]">
@@ -307,6 +306,5 @@ export default function PotentialMatchesSection({
           </div>
         )}
       </section>
-    </RevealSection>
   );
 }

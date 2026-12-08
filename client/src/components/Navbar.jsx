@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowsClockwise, Broadcast } from '@phosphor-icons/react';
 
 /**
- * Floating pill navigation bar with deep navy surface, royal blue active states,
- * and teal/amber API connectivity indicator.
+ * Floating navigation bar with clear product links and live API status badge.
  */
 export default function Navbar({
   healthState,
@@ -31,12 +30,6 @@ export default function Navbar({
 
   const navItems = [
     {
-      id: 'hero',
-      label: 'Overview',
-      isActive: activeSection === 'hero' && !activeForm,
-      action: () => onNavigate('hero'),
-    },
-    {
       id: 'lost',
       label: 'Report lost',
       isActive: activeForm === 'lost',
@@ -60,6 +53,12 @@ export default function Navbar({
       isActive: activeSection === 'reports',
       action: () => onNavigate('submitted-reports-section'),
     },
+    {
+      id: 'how-it-works',
+      label: 'How it works',
+      isActive: activeSection === 'how-it-works',
+      action: () => onNavigate('how-it-works'),
+    },
   ];
 
   function handleMobileItemClick(itemAction) {
@@ -72,7 +71,7 @@ export default function Navbar({
       <header className="fixed top-4 right-0 left-0 z-40 flex justify-center px-4">
         <nav
           aria-label="Primary navigation"
-          className="rr-card-glow flex w-full max-w-4xl items-center justify-between gap-4 rounded-2xl border border-[#1C2E4F] bg-[#0C1526]/90 px-4 py-2 backdrop-blur-md"
+          className="rr-card-glow flex w-full max-w-5xl items-center justify-between gap-4 rounded-2xl border border-[#1C2E4F] bg-[#0C1526]/90 px-4 py-2 backdrop-blur-md"
         >
           <button
             type="button"
@@ -108,7 +107,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onRefreshHealth}
-              title="Refresh backend connection status"
+              title="Refresh API connection status"
               className="caption-4 inline-flex items-center gap-2 rounded-xl border border-[#1C2E4F] bg-[#12203A] px-3 py-2 text-[#CBD5E1] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#294270] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] active:scale-[0.98]"
             >
               <span
@@ -133,7 +132,7 @@ export default function Navbar({
               />
             </button>
 
-            {/* Animated Hamburger / Close Toggle */}
+            {/* Mobile Menu Toggle */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -156,7 +155,7 @@ export default function Navbar({
         </nav>
       </header>
 
-      {/* Full-Height Mobile Menu Panel */}
+      {/* Mobile Menu Panel */}
       <div
         aria-hidden={!mobileOpen}
         className={`fixed inset-0 z-30 flex flex-col justify-center bg-[#060B16]/95 px-6 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
